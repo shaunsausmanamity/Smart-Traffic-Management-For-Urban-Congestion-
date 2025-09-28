@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Control Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-traffic-light"></i>
+                <h3>Traffic Flow</h3>
+            </div>
+            <nav class="navigation">
+    <h4>NAVIGATION</h4>
+    <ul>
+        <li class="active"><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="traffic-monitor.html"><i class="fas fa-traffic-light"></i> Traffic Monitor</a></li>
+        <li><a href="incidents.html"><i class="fas fa-exclamation-triangle"></i> Incidents</a></li>
+        <li><a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+    </ul>
+</nav>
+            <div class="system-status">
+                <h4>SYSTEM STATUS</h4>
+                <ul>
+                    <li>Traffic Signals <span class="status-indicator online"></span></li>
+                    <li>Sensors <span class="status-indicator active"></span></li>
+                    <li>Network <span class="status-indicator stable"></span></li>
+                </ul>
+            </div>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <div class="user-details">
+                    <span id="user-name">Traffic Control</span>
+                    <small id="user-role">System Administrator</small>
+                </div>
+            </div>
+            <button id="logout-btn" class="logout-btn">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Traffic Control Center</h1>
+                <div class="header-info">
+                    <small>Last updated: 3:49:25 PM</small>
+                    <button class="refresh-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </header>
+
+            <p class="subtitle">Real-time monitoring and management</p>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="icon"><i class="fas fa-road"></i></div>
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Active Intersections</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon"><i class="fas fa-car-crash"></i></div>
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Active Incidents</div>
+                </div>
+            </section>
+
+            <section class="dashboard-sections-container">
+                
+                <div class="live-traffic-overview">
+                    <h3><i class="fas fa-road"></i> Live Traffic Overview</h3>
+                    <div class="live-traffic-grid">
+                        <div class="traffic-card critical">
+                            <h4>FDR Drive & 14th St</h4>
+                            <p>12 km/h • 3200 vehicles/h</p>
+                            <span class="status-label">critical</span>
+                        </div>
+                        <div class="traffic-card moderate">
+                            <h4>Main St & 5th Ave</h4>
+                            <p>35 km/h • 1200 vehicles/h</p>
+                            <span class="status-label">moderate</span>
+                        </div>
+                        <div class="traffic-card high">
+                            <h4>Broadway & Times Square</h4>
+                            <p>18 km/h • 2400 vehicles/h</p>
+                            <span class="status-label">high</span>
+                        </div>
+                        <div class="traffic-card moderate">
+                            <h4>3rd Ave & 42nd St</h4>
+                            <p>28 km/h • 1600 vehicles/h</p>
+                            <span class="status-label">moderate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-incidents">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Recent Incidents</h3>
+                    <div class="incident-card active">
+                        <h4>Multi-vehicle accident</h4>
+                        <p>blocking two lanes</p>
+                        <hr>
+                        <div class="incident-details">
+                            <span>I-95</span>
+                            <span><i class="fas fa-location-arrow"></i> Northbound at Exit 12</span>
+                        </div>
+                        <div class="incident-meta">
+                            <span class="impact high">high impact</span>
+                            <span class="time">45min ago</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Login to Traffic Control</h3>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="traffic-signals-popup" class="popup-overlay">
+        <div class="popup-content">
+            <button class="close-btn">&times;</button>
+            <h3>Traffic Signal Management</h3>
+            <p>This is where you would manage traffic signal timings and synchronization. This feature is only available for police users.</p>
+            </div>
+    </div>
+
+    <!-- Add this line before your existing script.js: -->
+<script src="ai-data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

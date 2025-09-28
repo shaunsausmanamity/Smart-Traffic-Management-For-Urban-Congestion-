@@ -1,0 +1,208 @@
+import { useState, useEffect } from 'react';
+
+const SmartTrafficDashboard = () => {
+  const [selectedDistrict, setSelectedDistrict] = useState('Bhubaneswar');
+  const [trafficData, setTrafficData] = useState({
+    bhubaneswar: { congestion: 72, incidents: 3, avgSpeed: 22 },
+    cuttack: { congestion: 68, incidents: 2, avgSpeed: 25 },
+    puri: { congestion: 85, incidents: 5, avgSpeed: 18 },
+    rourkela: { congestion: 60, incidents: 1, avgSpeed: 28 }
+  });
+  const [timeFilter, setTimeFilter] = useState('live');
+  const [aiInsights, setAiInsights] = useState([
+    "High congestion predicted on NH-16 near Cuttack between 5-7 PM",
+    "Accident hotspot detected near Jaydev Vihar intersection",
+    "Signal timing optimization recommended at Kalpana Square"
+  ]);
+
+  // Simulate live data updates
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTrafficData(prev => {
+        const updated = {...prev};
+        Object.keys(updated).forEach(city => {
+          updated[city] = {
+            congestion: Math.min(95, Math.max(30, updated[city].congestion + (Math.random() * 10 - 5))),
+            incidents: updated[city].incidents,
+            avgSpeed: Math.min(40, Math.max(15, updated[city].avgSpeed + (Math.random() * 4 - 2)))
+          };
+        });
+        return updated;
+      });
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const getCongestionColor = (level) => {
+    if (level < 40) return 'bg-green-500';
+    if (level < 70) return 'bg-yellow-500';
+    return 'bg-red-500';
+  };
+
+  const getCongestionText = (level) => {
+    if (level < 40) return 'Low';
+    if (level < 70) return 'Moderate';
+    return 'High';
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 md:p-8">
+      <header className="mb-8 text-center">
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">
+          Smart Traffic Management System
+        </h1>
+        <p className="text-lg text-gray-600">Reducing Urban Congestion in Odisha with AI</p>
+      </header>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        {/* Left Panel - District Selector and Stats */}
+        <div className="bg-white rounded-xl shadow-md p-6">
+          <h2 className="text-xl font-semibold text-gray-800 mb-4">Odisha Districts</h2>
+          
+          <div className="space-y-4 mb-6">
+            {['Bhubaneswar', 'Cuttack', 'Puri', 'Rourkela'].map(district => (
+              <div 
+                key={district}
+                className={`p-4 rounded-lg cursor-pointer transition-all ${selectedDistrict === district ? 'bg-blue-50 border-2 border-blue-500' : 'bg-gray-50 hover:bg-gray-100'}`}
+                onClick={() => setSelectedDistrict(district)}
+              >
+                <div className="flex justify-between items-center">
+                  <span className="font-medium text-gray-800">{district}</span>
+                  <div className={`h-3 w-3 rounded-full ${getCongestionColor(trafficData[district.toLowerCase()].congestion)}`}></div>
+                </div>
+                <div className="mt-2 text-sm text-gray-600">
+                  Congestion: {getCongestionText(trafficData[district.toLowerCase()].congestion)}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-blue-50 p-4 rounded-lg">
+            <h3 className="font-medium text-blue-800 mb-2">Current Status</h3>
+            <div className="space-y-2">
+              <div className="flex justify-between">
+                <span className="text-gray-600">Congestion Level:</span>
+                <span className="font-medium">{trafficData[selectedDistrict.toLowerCase()].congestion}%</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-600">Active Incidents:</span>
+                <span className="font-medium">{trafficData[selectedDistrict.toLowerCase()].incidents}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-600">Avg. Speed:</span>
+                <span className="font-medium">{trafficData[selectedDistrict.toLowerCase()].avgSpeed} km/h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Center Panel - Map and Controls */}
+        <div className="bg-white rounded-xl shadow-md p-6">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-xl font-semibold text-gray-800">Traffic Map</h2>
+            <div className="flex space-x-2">
+              {['live', 'today', 'week'].map(filter => (
+                <button
+                  key={filter}
+                  className={`px-3 py-1 rounded-full text-sm ${timeFilter === filter ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'}`}
+                  onClick={() => setTimeFilter(filter)}
+                >
+                  {filter.charAt(0).toUpperCase() + filter.slice(1)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative bg-gray-200 rounded-lg overflow-hidden h-64 md:h-80">
+            <img 
+              src="https://placeholder-image-service.onrender.com/image/600x400?prompt=Simplified map of Odisha with roads and cities&id=43d0569f-54cd-4011-a79b-f2fdb0bb8f2d" 
+              alt="Simplified map of Odisha showing major roads and cities with traffic indicators" 
+              className="w-full h-full object-cover"
+            />
+            
+            {/* Traffic indicators */}
+            <div className="absolute top-1/4 left-1/3 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+            <div className="absolute top-2/5 left-1/2 w-3 h-3 bg-yellow-500 rounded-full animate-pulse"></div>
+            <div className="absolute top-1/2 left-2/5 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+            <div className="absolute top-3/5 left-3/5 w-3 h-3 bg-green-500 rounded-full"></div>
+          </div>
+
+          <div className="mt-4 grid grid-cols-3 gap-2">
+            <div className="bg-green-100 p-2 rounded text-center">
+              <div className="text-green-800 font-medium">Low</div>
+              <div className="text-xs text-green-600">Smooth flow</div>
+            </div>
+            <div className="bg-yellow-100 p-2 rounded text-center">
+              <div className="text-yellow-800 font-medium">Moderate</div>
+              <div className="text-xs text-yellow-600">Slow traffic</div>
+            </div>
+            <div className="bg-red-100 p-2 rounded text-center">
+              <div className="text-red-800 font-medium">High</div>
+              <div className="text-xs text-red-600">Congestion</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Panel - AI Insights and Actions */}
+        <div className="bg-white rounded-xl shadow-md p-6">
+          <h2 className="text-xl font-semibold text-gray-800 mb-4">AI Insights</h2>
+          
+          <div className="space-y-4 mb-6">
+            {aiInsights.map((insight, index) => (
+              <div key={index} className="bg-gray-50 p-4 rounded-lg border-l-4 border-blue-500">
+                <div className="flex items-start">
+                  <div className="flex-shrink-0 h-5 w-5 text-blue-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <div className="ml-3">
+                    <p className="text-sm text-gray-700">{insight}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-indigo-50 p-4 rounded-lg">
+            <h3 className="font-medium text-indigo-800 mb-3">Recommended Actions</h3>
+            <ul className="space-y-2 text-sm">
+              <li className="flex items-center">
+                <svg className="h-4 w-4 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                </svg>
+                Adjust signal timing at Kalpana Square
+              </li>
+              <li className="flex items-center">
+                <svg className="h-4 w-4 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                </svg>
+                Deploy traffic police at Jaydev Vihar
+              </li>
+              <li className="flex items-center">
+                <svg className="h-4 w-4 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                </svg>
+                Suggest alternate routes via APP
+              </li>
+            </ul>
+          </div>
+
+          <button className="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition-colors flex items-center justify-center">
+            <svg className="h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+            </svg>
+            Generate Detailed Report
+          </button>
+        </div>
+      </div>
+
+      <footer className="mt-8 text-center text-gray-500 text-sm">
+        <p>Smart Traffic Management System © {new Date().getFullYear()} | Powered by AI for Odisha</p>
+      </footer>
+    </div>
+  );
+};
+
+export default SmartTrafficDashboard;

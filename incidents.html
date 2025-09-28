@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incidents</title>
+    <link rel="stylesheet" href="style3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-traffic-light"></i>
+                <h3>Traffic Flow</h3>
+            </div>
+            <nav class="navigation">
+                <h4>NAVIGATION</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="traffic-monitor.html"><i class="fas fa-traffic-light"></i> Traffic Monitor</a></li>
+                    <li class="active"><a href="incidents.html"><i class="fas fa-exclamation-triangle"></i> Incidents</a></li>
+                    <li><a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                </ul>
+            </nav>
+            <div class="system-status">
+                <h4>SYSTEM STATUS</h4>
+                <ul>
+                    <li>Traffic Signals <span class="status-indicator online"></span></li>
+                    <li>Sensors <span class="status-indicator active"></span></li>
+                    <li>Network <span class="status-indicator stable"></span></li>
+                </ul>
+            </div>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <div class="user-details">
+                    <span>Traffic Control</span>
+                    <small>System Administrator</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Incidents</h1>
+                <div class="header-info">
+                    <small>Last updated: <span id="last-updated">3:49:25 PM</span></small>
+                    <button class="refresh-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </header>
+
+            <p class="subtitle">Detailed reports of recent and ongoing traffic incidents</p>
+
+            <section class="incidents-grid">
+                </section>
+        </main>
+    </div>
+
+    <script src="ai-data.js"></script>
+<script src="script3.js"></script>
+
+</body>
+</html>

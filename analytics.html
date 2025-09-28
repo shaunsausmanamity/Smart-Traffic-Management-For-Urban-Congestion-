@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics</title>
+    <link rel="stylesheet" href="style4.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-traffic-light"></i>
+                <h3>Traffic Flow</h3>
+            </div>
+            <nav class="navigation">
+                <h4>NAVIGATION</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="traffic-monitor.html"><i class="fas fa-traffic-light"></i> Traffic Monitor</a></li>
+                    <li><a href="incidents.html"><i class="fas fa-exclamation-triangle"></i> Incidents</a></li>
+                    <li class="active"><a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                </ul>
+            </nav>
+            <div class="system-status">
+                <h4>SYSTEM STATUS</h4>
+                <ul>
+                    <li>Traffic Signals <span class="status-indicator online"></span></li>
+                    <li>Sensors <span class="status-indicator active"></span></li>
+                    <li>Network <span class="status-indicator stable"></span></li>
+                </ul>
+            </div>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <div class="user-details">
+                    <span>Traffic Control</span>
+                    <small>System Administrator</small>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h1>Analytics</h1>
+                <div class="header-info">
+                    <small>Last updated: <span id="last-updated">3:49:25 PM</span></small>
+                    <button class="refresh-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </header>
+
+            <p class="subtitle">Traffic flow trends, incident history, and predictive analysis</p>
+
+            <section class="analytics-grid">
+                <div class="chart-card">
+                    <h3>Vehicle Count (Last 24h)</h3>
+                    <canvas id="vehicle-count-chart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Average Speed (Last 7 days)</h3>
+                    <canvas id="average-speed-chart"></canvas>
+                </div>
+                <div class="chart-card wide">
+                    <h3>Incidents by Type</h3>
+                    <canvas id="incident-type-chart"></canvas>
+                </div>
+                <div class="chart-card wide">
+                    <h3>Congestion Forecast</h3>
+                    <p>Predicting traffic congestion for the next 24 hours.</p>
+                    <div class="forecast-details">
+                        <p><strong>Morning Peak:</strong> 7:30 AM - 9:00 AM (High Congestion)</p>
+                        <p><strong>Evening Peak:</strong> 4:00 PM - 6:30 PM (Critical Congestion)</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+<script src="ai-data.js"></script>
+<script src="script4.js"></script>  <!-- Add this new line -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+
+</body>
+</html>
